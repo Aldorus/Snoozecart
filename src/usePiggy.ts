@@ -15,13 +15,13 @@ export type Permissions = {
  */
 export function usePiggy() {
   const [items, setItems] = useState<PiggyItem[]>(() => Piggy.getItems());
-  const [settings, setSettings] = useState<PiggySettings>(() => Piggy.getSettings());
+  const [settings, setSettings] = useState<PiggySettings>(readSettings);
   const [permissions, setPermissions] = useState<Permissions>(readPermissions);
   const [now, setNow] = useState(() => Date.now());
 
   const refresh = useCallback(() => {
     setItems(Piggy.getItems());
-    setSettings(Piggy.getSettings());
+    setSettings(readSettings());
     setPermissions(readPermissions());
     setNow(Date.now());
   }, []);
@@ -39,7 +39,7 @@ export function usePiggy() {
 
   const saveSettings = useCallback((next: PiggySettings) => {
     Piggy.saveSettings(next);
-    setSettings(Piggy.getSettings());
+    setSettings(readSettings());
   }, []);
 
   return { items, settings, permissions, now, refresh, saveSettings };
@@ -49,5 +49,20 @@ function readPermissions(): Permissions {
   return {
     accessibility: Piggy.isAccessibilityEnabled(),
     notifications: Piggy.areNotificationsEnabled(),
+  };
+}
+
+/**
+ * Settings with every field filled in. An older APK (built before a field existed) leaves it out,
+ * so a JS change never crashes on a missing list while the native side catches up.
+ */
+function readSettings(): PiggySettings {
+  const raw: Partial<PiggySettings> = Piggy.getSettings();
+  return {
+    hourlyRate: raw.hourlyRate ?? null,
+    extraCheckoutLabels: raw.extraCheckoutLabels ?? [],
+    ignoredPackages: raw.ignoredPackages ?? [],
+    ignoredSites: raw.ignoredSites ?? [],
+    paused: raw.paused ?? false,
   };
 }

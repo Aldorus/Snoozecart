@@ -8,6 +8,7 @@ import androidx.core.app.NotificationManagerCompat
 import app.piggy.core.data.ItemStatus
 import app.piggy.core.data.PiggyItem
 import app.piggy.core.data.PiggyStore
+import app.piggy.core.detection.Rules
 import app.piggy.core.detection.siteKey
 import app.piggy.core.reminders.Reminders
 import app.piggy.core.service.PiggyAccessibilityService
@@ -90,6 +91,14 @@ class PiggyNativeModule : Module() {
           paused = settings.paused,
         ),
       )
+    }
+
+    // --- rules ---------------------------------------------------------------------------------
+
+    /** Replaces the detection rules with the JS copy of rules/checkout-rules.json. Throws if it does not parse. */
+    Function("setRules") { json: String ->
+      Rules.parse(json)
+      store.saveRulesJson(json)
     }
 
     // --- tinkering helpers ---------------------------------------------------------------------

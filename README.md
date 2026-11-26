@@ -20,7 +20,7 @@ modules/piggy-native/               Local Expo module (autolinked, no config plu
     reminders/                      Alarm + notification + "Let it go" action + reboot handling
     data/PiggyStore.kt              Items and settings, as JSON in SharedPreferences
   android/src/main/AndroidManifest.xml   Service, receivers and permissions, merged into the app
-rules/checkout-rules.json           The words Piggy looks for. Bundled into the app.
+rules/checkout-rules.json           The words Piggy looks for. Sent by the JS app at startup (src/rules.ts).
 ```
 
 The overlay is native because it lives in the accessibility service's own window, which keeps working when the React Native app is closed. JS reads the same store when you open the app.
@@ -41,7 +41,7 @@ Sites in `ignoredSites` are skipped too: by default, ticketing sites (concerts, 
 
 You do not need Java or the Android SDK on your Mac: the native build runs in the cloud with EAS.
 
-1. Build the development client once (and again whenever Kotlin code, the manifest or `rules/checkout-rules.json` change):
+1. Build the development client once (and again whenever Kotlin code or the manifest change):
 
    ```bash
    npm run build:dev
@@ -61,7 +61,7 @@ For a standalone APK that works without the dev server, use `npm run build:apk`.
 
 ## Tinkering
 
-- **Change which words trigger it**: edit `rules/checkout-rules.json` and rebuild, or add words in the app's settings (no rebuild).
+- **Change which words trigger it**: edit `rules/checkout-rules.json` and save. The app pushes it to the service on reload, no rebuild needed. A copy is also baked into the APK as a fallback for when the app has never been opened. Words added in the app's settings work too.
 - **Change the delays**: `DELAY_HOURS` in `PiggyAccessibilityService.kt`.
 - **Change the overlay**: `PiggyOverlay.kt` (texts in `android/src/main/res/values*/strings.xml`, French included).
 - **Try things without shopping**: the "Try it" card shows the overlay with fake data, or schedules a reminder in 10 seconds.

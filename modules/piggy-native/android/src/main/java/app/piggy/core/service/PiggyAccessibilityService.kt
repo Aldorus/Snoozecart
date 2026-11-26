@@ -34,7 +34,10 @@ class PiggyAccessibilityService : AccessibilityService() {
 
   private val handler = Handler(Looper.getMainLooper())
   private lateinit var store: PiggyStore
-  private lateinit var bundledRules: Rules
+  /** Copy of rules/checkout-rules.json baked into the APK, used until the JS app pushes its own. */
+  private lateinit var bundledJson: String
+  private var rulesSource: String? = null
+  private lateinit var parsedRules: Rules
   private lateinit var overlay: PiggyOverlay
 
   /** Package -> time until which we stay quiet there (after "Not now", or right after piggy-banking). */
@@ -43,7 +46,7 @@ class PiggyAccessibilityService : AccessibilityService() {
 
   override fun onServiceConnected() {
     store = PiggyStore(this)
-    bundledRules = Rules.parse(assets.open(Rules.ASSET_NAME).bufferedReader().use { it.readText() })
+    bundledJson = assets.open(Rules.ASSET_NAME).bufferedReader().use { it.readText() }
     overlay = PiggyOverlay(this)
     instance = this
   }
@@ -72,7 +75,7 @@ class PiggyAccessibilityService : AccessibilityService() {
 
     val root = rootInActiveWindow ?: return
     val pkg = root.packageName?.toString() ?: return
-    val rules = bundledRules.withExtras(settings.extraCheckoutLabels, settings.ignoredPackages, settings.ignoredSites)
+    val rules = currentRules().withExtras(settings.extraCheckoutLabels, settings.ignoredPackages, settings.ignoredSites)
     if (pkg == packageName || pkg in rules.ignoredPackages) return
     if ((quietUntil[pkg] ?: 0L) > now()) return
 
@@ -80,6 +83,16 @@ class PiggyAccessibilityService : AccessibilityService() {
     val site = checkout.url?.let(::hostOf)
     if (site != null && rules.isIgnoredSite(site)) return
     offer(pkg, site, checkout, settings.hourlyRate)
+  }
+
+  /** Rules from the JS app when there are some, else the bundled copy. Parsed again only when they change. */
+  private fun currentRules(): Rules {
+    val json = store.rulesJson() ?: bundledJson
+    if (json != rulesSource) {
+      parsedRules = runCatching { Rules.parse(json) }.getOrElse { Rules.parse(bundledJson) }
+      rulesSource = json
+    }
+    return parsedRules
   }
 
   private fun offer(pkg: String, site: String?, checkout: Checkout, hourlyRate: Double?) {

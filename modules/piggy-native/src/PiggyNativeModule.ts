@@ -21,6 +21,9 @@ declare class PiggyNativeModule extends NativeModule {
   getSettings(): PiggySettings;
   saveSettings(settings: PiggySettings): void;
 
+  /** Replaces the detection rules (JSON of rules/checkout-rules.json). Throws if they do not parse. */
+  setRules(json: string): void;
+
   /** Fake item whose reminder fires after `delaySeconds`. */
   addTestItem(delaySeconds: number): void;
   /** Shows the overlay with fake data. False when the accessibility service is off. */

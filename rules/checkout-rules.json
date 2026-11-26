@@ -1,5 +1,5 @@
 {
-  "_comment": "Words Piggy looks for on screen. Matching ignores case, accents and extra spaces. Edit freely, then rebuild the dev client (this file is bundled into the Android app). Words added in the app's settings are merged on top without a rebuild.",
+  "_comment": "Words Piggy looks for on screen. Matching ignores case, accents and extra spaces. Edit freely and save: the app sends this file to the accessibility service when it reloads, no rebuild needed (src/rules.ts). Words added in the app's settings are merged on top.",
   "checkoutLabels": [
     "checkout",
     "check out",

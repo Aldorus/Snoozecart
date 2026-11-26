@@ -41,10 +41,18 @@ class PiggyStore(context: Context) {
     prefs.edit().putString(KEY_SETTINGS, settings.toJson().toString()).apply()
   }
 
+  /** Rules pushed by the JS app (rules/checkout-rules.json). Null until the app has run once. */
+  fun rulesJson(): String? = prefs.getString(KEY_RULES, null)
+
+  fun saveRulesJson(json: String) {
+    prefs.edit().putString(KEY_RULES, json).apply()
+  }
+
   private companion object {
     const val PREFS_NAME = "piggy"
     const val KEY_ITEMS = "items"
     const val KEY_SETTINGS = "settings"
+    const val KEY_RULES = "rules"
     val LOCK = Any()
   }
 }

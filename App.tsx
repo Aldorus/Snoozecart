@@ -8,6 +8,7 @@ import { SetupCard } from './src/components/SetupCard';
 import { Body, Button, Card, Muted, Row } from './src/components/ui';
 import { formatMoney, hoursOfWork, savedAmount } from './src/format';
 import { colors, space } from './src/theme';
+import './src/rules';
 import { usePiggy } from './src/usePiggy';
 
 export default function App() {

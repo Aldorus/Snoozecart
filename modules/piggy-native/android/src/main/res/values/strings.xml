@@ -1,0 +1,18 @@
+<resources>
+  <string name="piggy_service_label">Piggy</string>
+  <string name="piggy_service_description">Piggy reads the screen of the app you are using to spot checkout and payment buttons, and offers to put the purchase in your piggy bank for a few hours. Screen content stays on your phone and is never sent anywhere.</string>
+
+  <string name="piggy_overlay_title">Put it in the piggy bank?</string>
+  <string name="piggy_overlay_body">Wait a little before buying. Piggy will remind you and bring you back to this checkout.</string>
+  <string name="piggy_overlay_hours_of_work">≈ %1$s h of work</string>
+  <string name="piggy_overlay_already_waiting">Already in your piggy bank, %1$d h left.</string>
+  <string name="piggy_overlay_delay">%1$d h</string>
+  <string name="piggy_overlay_not_now">Not now</string>
+  <string name="piggy_overlay_never_here">Never in this app</string>
+
+  <string name="piggy_channel_name">Piggy bank reminders</string>
+  <string name="piggy_reminder_title">🐷 Still want it?</string>
+  <string name="piggy_reminder_body">The wait is over. Go back to the checkout, or let it go.</string>
+  <string name="piggy_reminder_go_back">Go back to checkout</string>
+  <string name="piggy_reminder_drop">Let it go</string>
+</resources>

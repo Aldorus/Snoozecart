@@ -1,0 +1,30 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'app.piggy.core'
+version = '0.1.0'
+
+android {
+  namespace "app.piggy.core"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+  sourceSets {
+    // The keyword lists live at the repo root (rules/checkout-rules.json) so they are easy to find and edit.
+    main.assets.srcDirs += "$projectDir/../../../rules"
+  }
+  lintOptions {
+    abortOnError false
+  }
+}
+
+dependencies {
+  implementation "androidx.core:core-ktx:1.17.0"
+
+  testImplementation "junit:junit:4.13.2"
+  // Android's org.json is a stub in local unit tests; use the real one there.
+  testImplementation "org.json:json:20240303"
+}

@@ -1,0 +1,108 @@
+import { useState } from 'react';
+import { StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+
+import type { PiggySettings } from '../../modules/piggy-native';
+import { colors, space } from '../theme';
+import { Button, Card, Chip, Muted, Row } from './ui';
+
+type Props = {
+  settings: PiggySettings;
+  onSave: (settings: PiggySettings) => void;
+};
+
+export function SettingsCard({ settings, onSave }: Props) {
+  const [rate, setRate] = useState(settings.hourlyRate?.toString() ?? '');
+  const [newLabel, setNewLabel] = useState('');
+
+  const saveRate = () => {
+    const value = Number(rate.replace(',', '.'));
+    onSave({ ...settings, hourlyRate: Number.isFinite(value) && value > 0 ? value : null });
+  };
+
+  const addLabel = () => {
+    const label = newLabel.trim();
+    if (!label) return;
+    onSave({ ...settings, extraCheckoutLabels: [...settings.extraCheckoutLabels, label] });
+    setNewLabel('');
+  };
+
+  return (
+    <Card title="Settings">
+      <View style={styles.line}>
+        <Text style={styles.label}>Pause Piggy</Text>
+        <Switch
+          value={settings.paused}
+          onValueChange={(paused) => onSave({ ...settings, paused })}
+          trackColor={{ true: colors.accent }}
+        />
+      </View>
+
+      <Text style={styles.label}>Net pay per hour</Text>
+      <Muted>Shows prices as hours of work. Leave empty to hide.</Muted>
+      <TextInput
+        style={styles.input}
+        value={rate}
+        onChangeText={setRate}
+        onEndEditing={saveRate}
+        keyboardType="decimal-pad"
+        placeholder="e.g. 18"
+        placeholderTextColor={colors.muted}
+      />
+
+      <Text style={styles.label}>Extra checkout words</Text>
+      <Muted>Button labels to catch on top of rules/checkout-rules.json.</Muted>
+      <Row>
+        {settings.extraCheckoutLabels.map((label) => (
+          <Chip
+            key={label}
+            label={label}
+            onRemove={() =>
+              onSave({ ...settings, extraCheckoutLabels: settings.extraCheckoutLabels.filter((l) => l !== label) })
+            }
+          />
+        ))}
+      </Row>
+      <Row>
+        <TextInput
+          style={[styles.input, styles.grow]}
+          value={newLabel}
+          onChangeText={setNewLabel}
+          onSubmitEditing={addLabel}
+          placeholder="e.g. Acheter maintenant"
+          placeholderTextColor={colors.muted}
+        />
+        <Button kind="secondary" label="Add" onPress={addLabel} />
+      </Row>
+
+      <Text style={styles.label}>Ignored apps</Text>
+      {settings.ignoredPackages.length === 0 ? (
+        <Muted>None yet. Tap “Never in this app” on the overlay to add one.</Muted>
+      ) : (
+        <Row>
+          {settings.ignoredPackages.map((pkg) => (
+            <Chip
+              key={pkg}
+              label={pkg}
+              onRemove={() => onSave({ ...settings, ignoredPackages: settings.ignoredPackages.filter((p) => p !== pkg) })}
+            />
+          ))}
+        </Row>
+      )}
+    </Card>
+  );
+}
+
+const styles = StyleSheet.create({
+  line: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  label: { fontSize: 15, fontWeight: '600', color: colors.ink, marginTop: space(1) },
+  input: {
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 12,
+    paddingHorizontal: space(3),
+    paddingVertical: space(2.5),
+    fontSize: 15,
+    color: colors.ink,
+  },
+  grow: { flex: 1, minWidth: 160 },
+});

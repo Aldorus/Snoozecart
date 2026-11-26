@@ -1,0 +1,17 @@
+<resources>
+  <string name="piggy_service_description">Piggy lit l\'écran de l\'app que vous utilisez pour repérer les boutons de commande et de paiement, et vous propose de mettre l\'achat dans votre tirelire pendant quelques heures. Le contenu de l\'écran reste sur votre téléphone et n\'est jamais envoyé.</string>
+
+  <string name="piggy_overlay_title">On le met dans la tirelire ?</string>
+  <string name="piggy_overlay_body">Attends un peu avant d\'acheter. Piggy te le rappellera et te ramènera à cette commande.</string>
+  <string name="piggy_overlay_hours_of_work">≈ %1$s h de travail</string>
+  <string name="piggy_overlay_already_waiting">Déjà dans ta tirelire, encore %1$d h.</string>
+  <string name="piggy_overlay_delay">%1$d h</string>
+  <string name="piggy_overlay_not_now">Pas maintenant</string>
+  <string name="piggy_overlay_never_here">Jamais dans cette app</string>
+
+  <string name="piggy_channel_name">Rappels de la tirelire</string>
+  <string name="piggy_reminder_title">🐷 Toujours envie ?</string>
+  <string name="piggy_reminder_body">L\'attente est finie. Retourne à la commande, ou laisse tomber.</string>
+  <string name="piggy_reminder_go_back">Retourner à la commande</string>
+  <string name="piggy_reminder_drop">Laisser tomber</string>
+</resources>

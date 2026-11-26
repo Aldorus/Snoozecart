@@ -1,0 +1,90 @@
+{
+  "_comment": "Words Piggy looks for on screen. Matching ignores case, accents and extra spaces. Edit freely, then rebuild the dev client (this file is bundled into the Android app). Words added in the app's settings are merged on top without a rebuild.",
+
+  "checkoutLabels": [
+    "checkout",
+    "check out",
+    "proceed to checkout",
+    "go to checkout",
+    "continue to checkout",
+    "secure checkout",
+    "place order",
+    "place your order",
+    "place your order and pay",
+    "complete order",
+    "complete purchase",
+    "submit order",
+    "confirm order",
+    "confirm and pay",
+    "pay",
+    "pay now",
+    "proceed to payment",
+    "continue to payment",
+    "passer a la caisse",
+    "aller a la caisse",
+    "valider mon panier",
+    "valider le panier",
+    "passer la commande",
+    "passer commande",
+    "passer votre commande",
+    "passez votre commande",
+    "valider la commande",
+    "confirmer la commande",
+    "finaliser la commande",
+    "finaliser l'achat",
+    "commander",
+    "payer",
+    "payer maintenant",
+    "confirmer et payer",
+    "proceder au paiement",
+    "passer au paiement",
+    "continuer vers le paiement"
+  ],
+
+  "cartTitles": [
+    "cart",
+    "your cart",
+    "my cart",
+    "shopping cart",
+    "basket",
+    "your basket",
+    "shopping bag",
+    "bag",
+    "panier",
+    "mon panier",
+    "votre panier"
+  ],
+
+  "checkoutUrlPatterns": [
+    "/checkouts?(/|$|\\?|-)",
+    "/cart(/|$|\\?)",
+    "/basket(/|$|\\?)",
+    "/panier(/|$|\\?)",
+    "/payment(/|$|\\?)",
+    "/paiement(/|$|\\?)",
+    "/gp/buy/",
+    "/order/(confirm|review|place)"
+  ],
+
+  "ignoredPackages": [
+    "com.android.systemui",
+    "com.android.settings",
+    "com.google.android.apps.nexuslauncher",
+    "com.sec.android.app.launcher",
+    "com.android.launcher3",
+    "com.miui.home",
+    "com.google.android.inputmethod.latin",
+    "com.samsung.android.honeyboard",
+    "com.google.android.permissioncontroller",
+    "com.android.vending"
+  ],
+
+  "browsers": [
+    { "package": "com.android.chrome", "urlBarIds": ["com.android.chrome:id/url_bar"] },
+    { "package": "com.chrome.beta", "urlBarIds": ["com.chrome.beta:id/url_bar"] },
+    { "package": "com.brave.browser", "urlBarIds": ["com.brave.browser:id/url_bar"] },
+    { "package": "com.microsoft.emmx", "urlBarIds": ["com.microsoft.emmx:id/url_bar"] },
+    { "package": "com.sec.android.app.sbrowser", "urlBarIds": ["com.sec.android.app.sbrowser:id/location_bar_edit_text"] },
+    { "package": "org.mozilla.firefox", "urlBarIds": ["org.mozilla.firefox:id/mozac_browser_toolbar_url_view", "org.mozilla.firefox:id/url_bar_title"] }
+  ]
+}

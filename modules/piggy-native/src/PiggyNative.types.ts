@@ -28,6 +28,8 @@ export type PiggySettings = {
   extraCheckoutLabels: string[];
   /** Android packages where Piggy never shows up. */
   ignoredPackages: string[];
+  /** Sites (domains) where Piggy never shows up, on top of the ticketing sites in the rules file. */
+  ignoredSites: string[];
   /** Detection is stopped while true. */
   paused: boolean;
 };

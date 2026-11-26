@@ -18,6 +18,7 @@ import app.piggy.core.detection.CheckoutDetector
 import app.piggy.core.detection.Price
 import app.piggy.core.detection.Rules
 import app.piggy.core.detection.ScreenNode
+import app.piggy.core.detection.siteKey
 import app.piggy.core.overlay.Offer
 import app.piggy.core.overlay.PiggyOverlay
 import app.piggy.core.reminders.Reminders
@@ -71,16 +72,18 @@ class PiggyAccessibilityService : AccessibilityService() {
 
     val root = rootInActiveWindow ?: return
     val pkg = root.packageName?.toString() ?: return
-    val rules = bundledRules.withExtras(settings.extraCheckoutLabels, settings.ignoredPackages)
+    val rules = bundledRules.withExtras(settings.extraCheckoutLabels, settings.ignoredPackages, settings.ignoredSites)
     if (pkg == packageName || pkg in rules.ignoredPackages) return
     if ((quietUntil[pkg] ?: 0L) > now()) return
 
     val checkout = CheckoutDetector(rules).detect(pkg, flatten(root)) ?: return
-    offer(pkg, checkout, settings.hourlyRate)
+    val site = checkout.url?.let(::hostOf)
+    if (site != null && rules.isIgnoredSite(site)) return
+    offer(pkg, site, checkout, settings.hourlyRate)
   }
 
-  private fun offer(pkg: String, checkout: Checkout, hourlyRate: Double?) {
-    val label = checkout.url?.let(::hostOf) ?: appLabel(pkg)
+  private fun offer(pkg: String, site: String?, checkout: Checkout, hourlyRate: Double?) {
+    val label = site ?: appLabel(pkg)
     val amount = checkout.price?.let(Price::parseAmount)
     val waiting = store.items().firstOrNull { it.status == ItemStatus.WAITING && it.label == label }
 
@@ -90,6 +93,7 @@ class PiggyAccessibilityService : AccessibilityService() {
         price = checkout.price,
         hoursOfWork = if (amount != null && hourlyRate != null && hourlyRate > 0) amount / hourlyRate else null,
         alreadyWaitingHours = waiting?.let { ceil((it.remindAt - now()) / HOUR_MS.toDouble()).toInt().coerceAtLeast(1) },
+        isWebsite = site != null,
       ),
       delays = DELAY_HOURS,
       onPick = { hours ->
@@ -101,7 +105,13 @@ class PiggyAccessibilityService : AccessibilityService() {
         quietUntil[pkg] = now() + NOT_NOW_QUIET_MS
       },
       onNeverHere = {
-        store.saveSettings(store.settings().let { it.copy(ignoredPackages = (it.ignoredPackages + pkg).distinct()) })
+        // In a browser, skip this site only, not every site opened in that browser.
+        store.saveSettings(
+          store.settings().let {
+            if (site != null) it.copy(ignoredSites = (it.ignoredSites + siteKey(site)).distinct())
+            else it.copy(ignoredPackages = (it.ignoredPackages + pkg).distinct())
+          },
+        )
         overlay.dismiss()
       },
     )
@@ -137,7 +147,7 @@ class PiggyAccessibilityService : AccessibilityService() {
   /** Shows the card with made-up data, so the overlay can be tried from the app. */
   fun showTestOffer() = handler.post {
     overlay.show(
-      Offer(label = "example-shop.com", price = "84,50 €", hoursOfWork = store.settings().hourlyRate?.let { 84.5 / it }, alreadyWaitingHours = null),
+      Offer(label = "example-shop.com", price = "84,50 €", hoursOfWork = store.settings().hourlyRate?.let { 84.5 / it }, alreadyWaitingHours = null, isWebsite = true),
       delays = DELAY_HOURS,
       onPick = { overlay.dismiss() },
       onNotNow = { overlay.dismiss() },

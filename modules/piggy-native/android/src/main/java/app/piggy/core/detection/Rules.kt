@@ -11,14 +11,27 @@ data class Rules(
   val cartTitles: Set<String>,
   val checkoutUrlPatterns: List<Regex>,
   val ignoredPackages: Set<String>,
+  /** Domains where Piggy stays out of the way, e.g. ticketing sites where waiting means missing out. */
+  val ignoredSites: List<String>,
   val browsers: List<Browser>,
 ) {
   fun browserFor(packageName: String): Browser? = browsers.firstOrNull { it.packageName == packageName }
 
+  /** True for "ticketmaster.fr" and its subdomains ("www.ticketmaster.fr", "shop.ticketmaster.fr"). */
+  fun isIgnoredSite(host: String): Boolean {
+    val h = host.lowercase().trimEnd('.')
+    return ignoredSites.any { h == it || h.endsWith(".$it") }
+  }
+
   /** Adds what the user typed in the app's settings on top of the bundled file. */
-  fun withExtras(extraLabels: List<String>, extraIgnoredPackages: List<String>) = copy(
+  fun withExtras(
+    extraLabels: List<String> = emptyList(),
+    extraIgnoredPackages: List<String> = emptyList(),
+    extraIgnoredSites: List<String> = emptyList(),
+  ) = copy(
     checkoutLabels = (checkoutLabels + extraLabels.map(::normalize)).filter { it.isNotEmpty() }.distinct(),
     ignoredPackages = ignoredPackages + extraIgnoredPackages,
+    ignoredSites = (ignoredSites + extraIgnoredSites.map(::siteKey)).filter { it.isNotEmpty() }.distinct(),
   )
 
   companion object {
@@ -31,6 +44,7 @@ data class Rules(
         cartTitles = root.strings("cartTitles").map(::normalize).toSet(),
         checkoutUrlPatterns = root.strings("checkoutUrlPatterns").map { Regex(it, RegexOption.IGNORE_CASE) },
         ignoredPackages = root.strings("ignoredPackages").toSet(),
+        ignoredSites = root.strings("ignoredSites").map(::siteKey),
         browsers = root.optJSONArray("browsers").objects().map {
           Browser(it.getString("package"), it.strings("urlBarIds"))
         },
@@ -38,6 +52,14 @@ data class Rules(
     }
   }
 }
+
+/** "https://www.Example.com/path" -> "example.com", so users can paste a link or type a domain. */
+fun siteKey(input: String): String =
+  input.trim().lowercase()
+    .substringAfter("://")
+    .substringBefore('/')
+    .removePrefix("www.")
+    .trimEnd('.')
 
 private fun JSONObject.strings(key: String): List<String> {
   val array = optJSONArray(key) ?: return emptyList()

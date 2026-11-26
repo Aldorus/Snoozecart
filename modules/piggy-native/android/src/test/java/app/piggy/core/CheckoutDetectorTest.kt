@@ -5,7 +5,9 @@ import app.piggy.core.detection.Rules
 import app.piggy.core.detection.ScreenNode
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CheckoutDetectorTest {
@@ -63,6 +65,14 @@ class CheckoutDetectorTest {
     val url = ScreenNode("checkout.shopify.com/12345/checkouts/cn/abc", clickable = false, viewId = "com.sec.android.app.sbrowser:id/location_bar_edit_text")
     assertEquals("url", detector.detect("com.sec.android.app.sbrowser", listOf(url))?.reason)
     assertEquals("button", detector.detect("com.android.chrome", listOf(label("Total"), label("39,00 €"), button("Payer maintenant")))?.reason)
+  }
+
+  @Test
+  fun `ticketing sites are ignored, with their subdomains`() {
+    assertTrue(rules.isIgnoredSite("www.ticketmaster.fr"))
+    assertTrue(rules.isIgnoredSite("shop.ticketmaster.fr"))
+    assertFalse(rules.isIgnoredSite("notticketmaster.fr"))
+    assertTrue(rules.withExtras(extraIgnoredSites = listOf("https://www.Fnac.com/a/b")).isIgnoredSite("fnac.com"))
   }
 
   @Test

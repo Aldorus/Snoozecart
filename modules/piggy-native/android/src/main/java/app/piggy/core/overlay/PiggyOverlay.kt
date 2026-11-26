@@ -26,6 +26,8 @@ data class Offer(
   val hoursOfWork: Double?,
   /** Hours left on an item already in the piggy bank for this shop. */
   val alreadyWaitingHours: Int?,
+  /** Checkout seen in a browser: "never" then applies to the site, not the whole browser. */
+  val isWebsite: Boolean,
 )
 
 /**
@@ -74,7 +76,7 @@ class PiggyOverlay(private val service: AccessibilityService) {
     card.addView(row, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(20) })
 
     card.addView(textButton(service.getString(R.string.piggy_overlay_not_now), INK, onNotNow).spaced(top = 8))
-    card.addView(textButton(service.getString(R.string.piggy_overlay_never_here), MUTED, onNeverHere).spaced(top = 0))
+    card.addView(textButton(service.getString(if (offer.isWebsite) R.string.piggy_overlay_never_site else R.string.piggy_overlay_never_here), MUTED, onNeverHere).spaced(top = 0))
 
     val dim = FrameLayout(service).apply {
       setBackgroundColor(DIM)

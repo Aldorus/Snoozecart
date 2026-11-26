@@ -35,6 +35,8 @@ The overlay is native because it lives in the accessibility service's own window
 
 Matching ignores case, accents and extra spaces. Apps in `ignoredPackages` (launchers, keyboards, settings…) are skipped, plus any app where you tapped "Never in this app".
 
+Sites in `ignoredSites` are skipped too: by default, ticketing sites (concerts, events), where waiting means the tickets are gone. Tapping "Never on this site" on the overlay, or adding a domain in the settings, extends that list. Ticketing apps are not listed by package name; tap "Never in this app" once in each.
+
 ## Running it
 
 You do not need Java or the Android SDK on your Mac: the native build runs in the cloud with EAS.

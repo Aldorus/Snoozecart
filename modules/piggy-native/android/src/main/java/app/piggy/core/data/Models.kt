@@ -77,6 +77,8 @@ data class Settings(
   val extraCheckoutLabels: List<String> = emptyList(),
   /** Apps where Piggy should never show up, merged with the bundled rules. */
   val ignoredPackages: List<String> = emptyList(),
+  /** Sites where Piggy should never show up, merged with the bundled rules. */
+  val ignoredSites: List<String> = emptyList(),
   /** Stops detection without turning the accessibility service off. */
   val paused: Boolean = false,
 ) {
@@ -84,12 +86,14 @@ data class Settings(
     .put("hourlyRate", hourlyRate)
     .put("extraCheckoutLabels", JSONArray(extraCheckoutLabels))
     .put("ignoredPackages", JSONArray(ignoredPackages))
+    .put("ignoredSites", JSONArray(ignoredSites))
     .put("paused", paused)
 
   fun toMap(): Map<String, Any?> = mapOf(
     "hourlyRate" to hourlyRate,
     "extraCheckoutLabels" to extraCheckoutLabels,
     "ignoredPackages" to ignoredPackages,
+    "ignoredSites" to ignoredSites,
     "paused" to paused,
   )
 
@@ -98,6 +102,7 @@ data class Settings(
       hourlyRate = if (o.isNull("hourlyRate")) null else o.optDouble("hourlyRate"),
       extraCheckoutLabels = o.optJSONArray("extraCheckoutLabels").strings(),
       ignoredPackages = o.optJSONArray("ignoredPackages").strings(),
+      ignoredSites = o.optJSONArray("ignoredSites").strings(),
       paused = o.optBoolean("paused"),
     )
   }

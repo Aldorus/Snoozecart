@@ -13,6 +13,7 @@ type Props = {
 export function SettingsCard({ settings, onSave }: Props) {
   const [rate, setRate] = useState(settings.hourlyRate?.toString() ?? '');
   const [newLabel, setNewLabel] = useState('');
+  const [newSite, setNewSite] = useState('');
 
   const saveRate = () => {
     const value = Number(rate.replace(',', '.'));
@@ -24,6 +25,13 @@ export function SettingsCard({ settings, onSave }: Props) {
     if (!label) return;
     onSave({ ...settings, extraCheckoutLabels: [...settings.extraCheckoutLabels, label] });
     setNewLabel('');
+  };
+
+  const addSite = () => {
+    const site = newSite.trim();
+    if (!site) return;
+    onSave({ ...settings, ignoredSites: [...settings.ignoredSites, site] });
+    setNewSite('');
   };
 
   return (
@@ -74,9 +82,37 @@ export function SettingsCard({ settings, onSave }: Props) {
         <Button kind="secondary" label="Add" onPress={addLabel} />
       </Row>
 
+      <Text style={styles.label}>Ignored sites</Text>
+      <Muted>
+        For things that sell out, like concert tickets. Ticketing sites (Ticketmaster, StubHub, Eventbrite, DICE…) are
+        already skipped by rules/checkout-rules.json.
+      </Muted>
+      <Row>
+        {settings.ignoredSites.map((site) => (
+          <Chip
+            key={site}
+            label={site}
+            onRemove={() => onSave({ ...settings, ignoredSites: settings.ignoredSites.filter((s) => s !== site) })}
+          />
+        ))}
+      </Row>
+      <Row>
+        <TextInput
+          style={[styles.input, styles.grow]}
+          value={newSite}
+          onChangeText={setNewSite}
+          onSubmitEditing={addSite}
+          autoCapitalize="none"
+          keyboardType="url"
+          placeholder="e.g. fnac.com"
+          placeholderTextColor={colors.muted}
+        />
+        <Button kind="secondary" label="Add" onPress={addSite} />
+      </Row>
+
       <Text style={styles.label}>Ignored apps</Text>
       {settings.ignoredPackages.length === 0 ? (
-        <Muted>None yet. Tap “Never in this app” on the overlay to add one.</Muted>
+        <Muted>None yet. Tap “Never in this app” on the overlay to add one, for example in a ticketing app.</Muted>
       ) : (
         <Row>
           {settings.ignoredPackages.map((pkg) => (

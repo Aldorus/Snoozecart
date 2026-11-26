@@ -8,6 +8,7 @@ import androidx.core.app.NotificationManagerCompat
 import app.piggy.core.data.ItemStatus
 import app.piggy.core.data.PiggyItem
 import app.piggy.core.data.PiggyStore
+import app.piggy.core.detection.siteKey
 import app.piggy.core.reminders.Reminders
 import app.piggy.core.service.PiggyAccessibilityService
 import expo.modules.kotlin.exception.Exceptions
@@ -22,6 +23,7 @@ class SettingsRecord : Record {
   @Field var hourlyRate: Double? = null
   @Field var extraCheckoutLabels: List<String> = emptyList()
   @Field var ignoredPackages: List<String> = emptyList()
+  @Field var ignoredSites: List<String> = emptyList()
   @Field var paused: Boolean = false
 }
 
@@ -84,6 +86,7 @@ class PiggyNativeModule : Module() {
           hourlyRate = settings.hourlyRate?.takeIf { it > 0 },
           extraCheckoutLabels = settings.extraCheckoutLabels.map(String::trim).filter(String::isNotEmpty).distinct(),
           ignoredPackages = settings.ignoredPackages.distinct(),
+          ignoredSites = settings.ignoredSites.map(::siteKey).filter(String::isNotEmpty).distinct(),
           paused = settings.paused,
         ),
       )

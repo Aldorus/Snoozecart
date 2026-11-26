@@ -59,6 +59,13 @@ class CheckoutDetectorTest {
   }
 
   @Test
+  fun `shopify checkout is caught by its address or its pay button`() {
+    val url = ScreenNode("checkout.shopify.com/12345/checkouts/cn/abc", clickable = false, viewId = "com.sec.android.app.sbrowser:id/location_bar_edit_text")
+    assertEquals("url", detector.detect("com.sec.android.app.sbrowser", listOf(url))?.reason)
+    assertEquals("button", detector.detect("com.android.chrome", listOf(label("Total"), label("39,00 €"), button("Payer maintenant")))?.reason)
+  }
+
+  @Test
   fun `extra labels from settings are used`() {
     val custom = CheckoutDetector(rules.withExtras(listOf("Je craque"), emptyList()))
     assertEquals("button", custom.detect("com.example.shop", listOf(button("je craque")))?.reason)

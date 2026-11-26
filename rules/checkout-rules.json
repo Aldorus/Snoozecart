@@ -1,6 +1,5 @@
 {
   "_comment": "Words Piggy looks for on screen. Matching ignores case, accents and extra spaces. Edit freely, then rebuild the dev client (this file is bundled into the Android app). Words added in the app's settings are merged on top without a rebuild.",
-
   "checkoutLabels": [
     "checkout",
     "check out",
@@ -38,9 +37,15 @@
     "confirmer et payer",
     "proceder au paiement",
     "passer au paiement",
-    "continuer vers le paiement"
+    "continuer vers le paiement",
+    "continue to shipping",
+    "continue to shipping method",
+    "buy with shop pay",
+    "paiement",
+    "continuer vers l'expedition",
+    "continuer vers le mode de livraison",
+    "acheter avec shop pay"
   ],
-
   "cartTitles": [
     "cart",
     "your cart",
@@ -54,7 +59,6 @@
     "mon panier",
     "votre panier"
   ],
-
   "checkoutUrlPatterns": [
     "/checkouts?(/|$|\\?|-)",
     "/cart(/|$|\\?)",
@@ -63,9 +67,10 @@
     "/payment(/|$|\\?)",
     "/paiement(/|$|\\?)",
     "/gp/buy/",
-    "/order/(confirm|review|place)"
+    "/order/(confirm|review|place)",
+    "(^|//|\\.)checkout\\.shopify\\.com",
+    "(^|//|\\.)shop\\.app/checkout"
   ],
-
   "ignoredPackages": [
     "com.android.systemui",
     "com.android.settings",
@@ -78,13 +83,43 @@
     "com.google.android.permissioncontroller",
     "com.android.vending"
   ],
-
   "browsers": [
-    { "package": "com.android.chrome", "urlBarIds": ["com.android.chrome:id/url_bar"] },
-    { "package": "com.chrome.beta", "urlBarIds": ["com.chrome.beta:id/url_bar"] },
-    { "package": "com.brave.browser", "urlBarIds": ["com.brave.browser:id/url_bar"] },
-    { "package": "com.microsoft.emmx", "urlBarIds": ["com.microsoft.emmx:id/url_bar"] },
-    { "package": "com.sec.android.app.sbrowser", "urlBarIds": ["com.sec.android.app.sbrowser:id/location_bar_edit_text"] },
-    { "package": "org.mozilla.firefox", "urlBarIds": ["org.mozilla.firefox:id/mozac_browser_toolbar_url_view", "org.mozilla.firefox:id/url_bar_title"] }
+    {
+      "package": "com.android.chrome",
+      "urlBarIds": [
+        "com.android.chrome:id/url_bar"
+      ]
+    },
+    {
+      "package": "com.chrome.beta",
+      "urlBarIds": [
+        "com.chrome.beta:id/url_bar"
+      ]
+    },
+    {
+      "package": "com.brave.browser",
+      "urlBarIds": [
+        "com.brave.browser:id/url_bar"
+      ]
+    },
+    {
+      "package": "com.microsoft.emmx",
+      "urlBarIds": [
+        "com.microsoft.emmx:id/url_bar"
+      ]
+    },
+    {
+      "package": "com.sec.android.app.sbrowser",
+      "urlBarIds": [
+        "com.sec.android.app.sbrowser:id/location_bar_edit_text"
+      ]
+    },
+    {
+      "package": "org.mozilla.firefox",
+      "urlBarIds": [
+        "org.mozilla.firefox:id/mozac_browser_toolbar_url_view",
+        "org.mozilla.firefox:id/url_bar_title"
+      ]
+    }
   ]
 }

@@ -13,7 +13,8 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "app.piggy"
+      "package": "app.piggy",
+      "allowBackup": false
     },
     "scheme": "snoozecart",
     "platforms": [

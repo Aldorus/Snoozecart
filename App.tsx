@@ -1,4 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import Piggy from './modules/piggy-native';
@@ -7,6 +8,7 @@ import { SettingsCard } from './src/components/SettingsCard';
 import { SetupCard } from './src/components/SetupCard';
 import { Body, Button, Card, Muted, Row } from './src/components/ui';
 import { formatMoney, hoursOfWork, savedAmount } from './src/format';
+import { Onboarding } from './src/Onboarding';
 import { colors, space } from './src/theme';
 import './src/rules';
 import { usePiggy } from './src/usePiggy';
@@ -18,6 +20,23 @@ export default function App() {
   const waiting = items.filter((item) => item.status === 'waiting');
   const history = items.filter((item) => item.status === 'bought' || item.status === 'dropped');
   const saved = savedAmount(items);
+  // Shown until Snoozecart is turned on, and again from "How it works".
+  const [onboarding, setOnboarding] = useState(!permissions.accessibility);
+
+  if (onboarding) {
+    return (
+      <View style={styles.screen}>
+        <StatusBar style="dark" />
+        <Onboarding
+          settings={settings}
+          permissions={permissions}
+          onSaveSettings={saveSettings}
+          onPermissionsChange={refresh}
+          onDone={() => setOnboarding(false)}
+        />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.screen}>
@@ -33,6 +52,9 @@ export default function App() {
         </Muted>
 
         <SetupCard permissions={permissions} onChange={refresh} />
+        <Row>
+          <Button kind="link" label="How Snoozecart works" onPress={() => setOnboarding(true)} />
+        </Row>
 
         {saved > 0 ? (
           <Card>
@@ -68,7 +90,7 @@ export default function App() {
               kind="secondary"
               label="Show the overlay"
               onPress={() => {
-                if (!Piggy.showTestOverlay()) Alert.alert('Piggy is off', 'Turn on the accessibility service first.');
+                if (!Piggy.showTestOverlay()) Alert.alert('Snoozecart is off', 'Turn on the accessibility service first.');
               }}
             />
             <Button

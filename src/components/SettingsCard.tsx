@@ -3,6 +3,7 @@ import { StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 
 import type { PiggySettings } from '../../modules/piggy-native';
 import { colors, space } from '../theme';
+import { PayInput } from './PayInput';
 import { Button, Card, Chip, Muted, Row } from './ui';
 
 type Props = {
@@ -10,31 +11,9 @@ type Props = {
   onSave: (settings: PiggySettings) => void;
 };
 
-/** 40 h a week, 52 weeks: turns a yearly salary into an hourly rate. */
-const HOURS_PER_YEAR = 2080;
-
-type Period = 'hour' | 'year';
-
 export function SettingsCard({ settings, onSave }: Props) {
-  const [rate, setRate] = useState(settings.hourlyRate?.toString() ?? '');
-  const [period, setPeriod] = useState<Period>('hour');
   const [newLabel, setNewLabel] = useState('');
   const [newSite, setNewSite] = useState('');
-
-  const toHourly = (text: string, unit: Period): number | null => {
-    const value = Number(text.replace(/\s/g, '').replace(',', '.'));
-    if (!Number.isFinite(value) || value <= 0) return null;
-    return unit === 'year' ? Math.round((value / HOURS_PER_YEAR) * 100) / 100 : value;
-  };
-
-  const saveRate = (text = rate, unit = period) => {
-    onSave({ ...settings, hourlyRate: toHourly(text, unit) });
-  };
-
-  const switchPeriod = (next: Period) => {
-    setPeriod(next);
-    saveRate(rate, next);
-  };
 
   const addLabel = () => {
     const label = newLabel.trim();
@@ -63,25 +42,7 @@ export function SettingsCard({ settings, onSave }: Props) {
 
       <Text style={styles.label}>Your pay</Text>
       <Muted>Shows prices as hours of work. Net pay (after tax) feels the most honest. Leave empty to hide.</Muted>
-      <Row>
-        <Button kind={period === 'hour' ? 'primary' : 'secondary'} label="Per hour" onPress={() => switchPeriod('hour')} />
-        <Button kind={period === 'year' ? 'primary' : 'secondary'} label="Per year" onPress={() => switchPeriod('year')} />
-      </Row>
-      <TextInput
-        style={styles.input}
-        value={rate}
-        onChangeText={setRate}
-        onEndEditing={() => saveRate()}
-        onSubmitEditing={() => saveRate()}
-        keyboardType="decimal-pad"
-        placeholder={period === 'year' ? 'e.g. 70000' : 'e.g. 33'}
-        placeholderTextColor={colors.muted}
-      />
-      {settings.hourlyRate ? (
-        <Muted>
-          Counting {settings.hourlyRate.toFixed(2)} per hour{period === 'year' ? ` (${HOURS_PER_YEAR} h a year)` : ''}.
-        </Muted>
-      ) : null}
+      <PayInput hourlyRate={settings.hourlyRate} onChange={(hourlyRate) => onSave({ ...settings, hourlyRate })} />
 
       <Text style={styles.label}>Extra checkout words</Text>
       <Muted>Button labels to catch on top of rules/checkout-rules.json.</Muted>

@@ -39,6 +39,15 @@ Matching ignores case, accents and extra spaces. Apps in `ignoredPackages` (laun
 
 Sites in `ignoredSites` are skipped too: by default, ticketing sites (concerts, events), where waiting means the tickets are gone. Tapping "Never on this site" on the overlay, or adding a domain in the settings, extends that list. Ticketing apps are not listed by package name; tap "Never in this app" once in each.
 
+## Privacy
+
+Everything stays on the phone, and the build enforces it:
+
+- No account, no server, no analytics, no network code.
+- Screen text is read in memory to spot checkout buttons and dropped right away. Only what you snooze is saved (shop, price, page address), in the app's private storage.
+- `app.config.ts` removes Android's `INTERNET` permission from every build except the development client, so the installed app (`npm run build:apk`) cannot connect to anything. The dev client keeps it to load JS from Metro.
+- `allowBackup` is off, so the data is not copied to Google backups.
+
 ## Running it
 
 You do not need Java or the Android SDK on your Mac: the native build runs in the cloud with EAS.

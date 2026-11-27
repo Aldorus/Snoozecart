@@ -40,8 +40,8 @@ export function SettingsCard({ settings, onSave }: Props) {
         />
       </View>
 
-      <Text style={styles.label}>Your pay</Text>
-      <Muted>Shows prices as hours of work. Net pay (after tax) feels the most honest. Leave empty to hide.</Muted>
+      <Text style={styles.label}>Your net pay</Text>
+      <Muted>What you take home after tax. Shows prices as hours of work. Leave empty to hide.</Muted>
       <PayInput hourlyRate={settings.hourlyRate} onChange={(hourlyRate) => onSave({ ...settings, hourlyRate })} />
 
       <Text style={styles.label}>Extra checkout words</Text>

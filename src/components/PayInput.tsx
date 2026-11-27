@@ -14,7 +14,7 @@ type Props = {
   onChange: (hourlyRate: number | null) => void;
 };
 
-/** Net pay, typed per hour or per year, saved as an hourly rate. Used in onboarding and settings. */
+/** Net pay (after tax), typed per hour or per year, saved as an hourly rate. Used in onboarding and settings. */
 export function PayInput({ hourlyRate, onChange }: Props) {
   const [text, setText] = useState(hourlyRate?.toString() ?? '');
   const [period, setPeriod] = useState<Period>('hour');
@@ -29,8 +29,8 @@ export function PayInput({ hourlyRate, onChange }: Props) {
   return (
     <>
       <Row>
-        <Button kind={period === 'hour' ? 'primary' : 'secondary'} label="Per hour" onPress={() => switchPeriod('hour')} />
-        <Button kind={period === 'year' ? 'primary' : 'secondary'} label="Per year" onPress={() => switchPeriod('year')} />
+        <Button kind={period === 'hour' ? 'primary' : 'secondary'} label="Net per hour" onPress={() => switchPeriod('hour')} />
+        <Button kind={period === 'year' ? 'primary' : 'secondary'} label="Net per year" onPress={() => switchPeriod('year')} />
       </Row>
       <TextInput
         style={styles.input}
@@ -39,12 +39,12 @@ export function PayInput({ hourlyRate, onChange }: Props) {
         onEndEditing={() => save()}
         onSubmitEditing={() => save()}
         keyboardType="decimal-pad"
-        placeholder={period === 'year' ? 'e.g. 70000' : 'e.g. 33'}
+        placeholder={period === 'year' ? 'Net per year, e.g. 70000' : 'Net per hour, e.g. 33'}
         placeholderTextColor={colors.muted}
       />
       {hourlyRate ? (
         <Muted>
-          Counting {hourlyRate.toFixed(2)} per hour{period === 'year' ? ` (${HOURS_PER_YEAR} h a year)` : ''}.
+          Counting {hourlyRate.toFixed(2)} net per hour{period === 'year' ? ` (${HOURS_PER_YEAR} h a year)` : ''}.
         </Muted>
       ) : null}
     </>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import type { PiggySettings } from '../modules/piggy-native';
@@ -16,22 +16,29 @@ type Props = {
   onDone: () => void;
 };
 
-const STEPS = ['how', 'privacy', 'pay', 'enable'] as const;
-type Step = (typeof STEPS)[number];
+type Step = 'how' | 'privacy' | 'pay' | 'enable';
 
 /** First run: what Snoozecart does, the privacy promise, your pay, then turning it on. */
 export function Onboarding({ settings, permissions, onSaveSettings, onPermissionsChange, onDone }: Props) {
-  const [step, setStep] = useState<Step>('how');
-  const index = STEPS.indexOf(step);
-  const next = () => setStep(STEPS[Math.min(index + 1, STEPS.length - 1)]);
-  const back = () => setStep(STEPS[Math.max(index - 1, 0)]);
   const ready = permissions.accessibility && permissions.notifications;
+  // Once Snoozecart is on, there is nothing to turn on: the flow ends on the pay step.
+  const steps: Step[] = ready ? ['how', 'privacy', 'pay'] : ['how', 'privacy', 'pay', 'enable'];
+  const [step, setStep] = useState<Step>('how');
+  const index = Math.max(steps.indexOf(step), 0);
+  const isLast = index === steps.length - 1;
+  const next = () => (isLast ? onDone() : setStep(steps[index + 1]));
+  const back = () => setStep(steps[Math.max(index - 1, 0)]);
+
+  // Coming back from the system settings with everything granted: go straight to the app.
+  useEffect(() => {
+    if (step === 'enable' && ready) onDone();
+  }, [step, ready, onDone]);
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <Text style={styles.title}>💤 Snoozecart</Text>
       <View style={styles.dots}>
-        {STEPS.map((s, i) => (
+        {steps.map((s, i) => (
           <View key={s} style={[styles.dot, i <= index && styles.dotActive]} />
         ))}
       </View>
@@ -71,9 +78,9 @@ export function Onboarding({ settings, permissions, onSaveSettings, onPermission
       ) : null}
 
       {step === 'pay' ? (
-        <Card title="What is an hour of your time worth?">
+        <Card title="Your net pay">
           <Body>
-            Enter your net pay, after tax. Snoozecart turns each price into hours of work: “≈ 3.5 h of work” hits harder
+            Enter what you actually take home, after tax. Snoozecart turns each price into hours of work: “≈ 3.5 h of work” hits harder
             than “$120”.
           </Body>
           <PayInput
@@ -84,27 +91,24 @@ export function Onboarding({ settings, permissions, onSaveSettings, onPermission
         </Card>
       ) : null}
 
-      {step === 'enable' ? (
-        ready ? (
-          <Card title="You are all set">
-            <Body>Snoozecart is watching for checkouts. Try the overlay from the app if you want to see it.</Body>
-          </Card>
-        ) : (
-          <SetupCard permissions={permissions} onChange={onPermissionsChange} />
-        )
-      ) : null}
+      {step === 'enable' ? <SetupCard permissions={permissions} onChange={onPermissionsChange} /> : null}
 
       <Row>
         {index > 0 ? <Button kind="link" label="Back" onPress={back} /> : null}
         <View style={styles.spacer} />
         {step === 'enable' ? (
-          <Button kind={ready ? 'primary' : 'link'} label={ready ? 'Start' : 'Later'} onPress={onDone} />
+          <Button kind="link" label="Later" onPress={onDone} />
         ) : (
-          <Button label={step === 'pay' && !settings.hourlyRate ? 'Skip' : 'Next'} onPress={next} />
+          <Button label={nextLabel(step, isLast, settings.hourlyRate)} onPress={next} />
         )}
       </Row>
     </ScrollView>
   );
+}
+
+function nextLabel(step: Step, isLast: boolean, hourlyRate: number | null) {
+  if (step === 'pay' && !hourlyRate) return isLast ? 'Skip and start' : 'Skip';
+  return isLast ? 'Start' : 'Next';
 }
 
 function HowStep({ n, text }: { n: number; text: string }) {

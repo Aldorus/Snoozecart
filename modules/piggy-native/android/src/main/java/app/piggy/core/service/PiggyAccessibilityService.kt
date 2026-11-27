@@ -40,7 +40,10 @@ class PiggyAccessibilityService : AccessibilityService() {
   private lateinit var parsedRules: Rules
   private lateinit var overlay: PiggyOverlay
 
-  /** Package -> time until which we stay quiet there (after "Not now", or right after piggy-banking). */
+  /**
+   * Shop -> time until which we stay quiet there (after "Not now", or right after piggy-banking).
+   * A shop is a site in a browser, or the app itself, so "Not now" on one site leaves the others alone.
+   */
   private val quietUntil = mutableMapOf<String, Long>()
   private val scan = Runnable { scanActiveWindow() }
 
@@ -77,11 +80,11 @@ class PiggyAccessibilityService : AccessibilityService() {
     val pkg = root.packageName?.toString() ?: return
     val rules = currentRules().withExtras(settings.extraCheckoutLabels, settings.ignoredPackages, settings.ignoredSites)
     if (pkg == packageName || pkg in rules.ignoredPackages) return
-    if ((quietUntil[pkg] ?: 0L) > now()) return
 
     val checkout = CheckoutDetector(rules).detect(pkg, flatten(root)) ?: return
     val site = checkout.url?.let(::hostOf)
     if (site != null && rules.isIgnoredSite(site)) return
+    if ((quietUntil[shopKey(pkg, site)] ?: 0L) > now()) return
     offer(pkg, site, checkout, settings.hourlyRate)
   }
 
@@ -111,11 +114,11 @@ class PiggyAccessibilityService : AccessibilityService() {
       delays = DELAY_HOURS,
       onPick = { hours ->
         piggyBank(pkg, label, checkout, amount, hours, replacing = waiting)
-        leave(pkg, quietForMs = 60_000L)
+        leave(shopKey(pkg, site), quietForMs = 60_000L)
       },
       onNotNow = {
         overlay.dismiss()
-        quietUntil[pkg] = now() + NOT_NOW_QUIET_MS
+        quietUntil[shopKey(pkg, site)] = now() + NOT_NOW_QUIET_MS
       },
       onNeverHere = {
         // In a browser, skip this site only, not every site opened in that browser.
@@ -151,9 +154,9 @@ class PiggyAccessibilityService : AccessibilityService() {
   }
 
   /** Closes the card and backs out of the checkout, without popping up again on the way out. */
-  private fun leave(pkg: String, quietForMs: Long) {
+  private fun leave(shop: String, quietForMs: Long) {
     overlay.dismiss()
-    quietUntil[pkg] = now() + quietForMs
+    quietUntil[shop] = now() + quietForMs
     performGlobalAction(GLOBAL_ACTION_BACK)
   }
 
@@ -173,6 +176,8 @@ class PiggyAccessibilityService : AccessibilityService() {
   } catch (_: PackageManager.NameNotFoundException) {
     pkg
   }
+
+  private fun shopKey(pkg: String, site: String?) = site?.let(::siteKey) ?: pkg
 
   private fun hostOf(url: String): String? = Uri.parse(url).host?.removePrefix("www.")
 

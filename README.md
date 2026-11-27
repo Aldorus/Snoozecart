@@ -1,6 +1,8 @@
-# 🐷 Piggy
+# 💤 Snoozecart
 
-An Android app that steps in when you reach a checkout. It spots buttons like **Checkout**, **Place order** or **Payer**, covers the screen with a card, and offers to put the purchase in your piggy bank for **4, 24 or 48 hours**. When the time is up, a notification brings you back to the checkout, or lets you drop it.
+_Formerly Piggy: the code, the Android package (`app.piggy`) and the Expo slug (`piggy`) keep the old name so existing installs and the EAS project keep working._
+
+An Android app that steps in when you reach a checkout. It spots buttons like **Checkout**, **Place order** or **Payer**, covers the screen with a card, and offers to snooze the purchase for **4, 24 or 48 hours**. When the time is up, a notification brings you back to the checkout, or lets you drop it.
 
 Everything stays on the phone: no account, no network calls.
 

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Piggy",
+    "name": "Snoozecart",
     "slug": "piggy",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -15,7 +15,7 @@
       "predictiveBackGestureEnabled": false,
       "package": "app.piggy"
     },
-    "scheme": "piggy",
+    "scheme": "snoozecart",
     "platforms": [
       "android"
     ],

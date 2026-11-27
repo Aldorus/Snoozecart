@@ -55,7 +55,7 @@ class PiggyOverlay(private val service: AccessibilityService) {
       isClickable = true // keep taps on the card from reaching the dim background
     }
 
-    card.addView(text("🐷", 40f))
+    card.addView(text("💤", 40f))
     card.addView(text(service.getString(R.string.piggy_overlay_title), 22f, bold = true).spaced(top = 8))
     card.addView(text(listOfNotNull(offer.label, offer.price).joinToString(" · "), 16f, MUTED).spaced(top = 4))
     offer.hoursOfWork?.let { hours ->

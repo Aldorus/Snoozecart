@@ -20,25 +20,24 @@ export function SetupCard({ permissions, onChange }: Props) {
   if (!permissions.accessibility) {
     if (!agreed) {
       return (
-        <Card title="What Piggy reads">
+        <Card title="What Snoozecart reads">
           <Body>
-            Piggy uses Android’s accessibility service to read the text on the screen of the app you are using, so it
+            Snoozecart uses Android’s accessibility service to read the text on the screen of the app you are using, so it
             can spot buttons like “Checkout”, “Place order” or “Payer”.
           </Body>
           <Body>
-            Screen text is only looked at on your phone and is never sent anywhere. Piggy only saves what you put in the
-            piggy bank: the shop, the price and the page address.
+            Screen text is only looked at on your phone and is never sent anywhere. Snoozecart only saves what you snooze: the shop, the price and the page address.
           </Body>
           <Button label="I agree" onPress={() => setAgreed(true)} />
         </Card>
       );
     }
     return (
-      <Card title="Turn Piggy on">
-        <Body>In the accessibility settings, open “Installed apps” (or “Downloaded apps”), then Piggy, and turn it on.</Body>
+      <Card title="Turn Snoozecart on">
+        <Body>In the accessibility settings, open “Installed apps” (or “Downloaded apps”), then Snoozecart, and turn it on.</Body>
         <Button label="Open accessibility settings" onPress={() => Piggy.openAccessibilitySettings()} />
         <Muted>
-          Switch greyed out? Android blocks this for apps installed outside the Play Store. Open Piggy’s app info, tap ⋮
+          Switch greyed out? Android blocks this for apps installed outside the Play Store. Open Snoozecart’s app info, tap ⋮
           in the corner, choose “Allow restricted settings”, then try again.
         </Muted>
         <Button kind="secondary" label="Open app info" onPress={() => Piggy.openAppDetails()} />
@@ -49,7 +48,7 @@ export function SetupCard({ permissions, onChange }: Props) {
   if (!permissions.notifications) {
     return (
       <Card title="Allow reminders">
-        <Body>Piggy needs notifications to tell you when the wait is over.</Body>
+        <Body>Snoozecart needs notifications to tell you when the wait is over.</Body>
         <Button
           label="Allow notifications"
           onPress={async () => {

@@ -23,7 +23,7 @@ export default function App() {
     <View style={styles.screen}>
       <StatusBar style="dark" />
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>🐷 Piggy</Text>
+        <Text style={styles.title}>💤 Snoozecart</Text>
         <Muted>
           {permissions.accessibility
             ? settings.paused
@@ -42,9 +42,9 @@ export default function App() {
           </Card>
         ) : null}
 
-        <Card title={`Piggy bank (${ready.length + waiting.length})`}>
+        <Card title={`Snoozed (${ready.length + waiting.length})`}>
           {ready.length + waiting.length === 0 ? (
-            <Muted>Empty. Next time you reach a checkout, Piggy will offer to wait 4, 24 or 48 hours.</Muted>
+            <Muted>Empty. Next time you reach a checkout, Snoozecart will offer to wait 4, 24 or 48 hours.</Muted>
           ) : null}
           {[...ready, ...waiting].map((item) => (
             <ItemCard key={item.id} item={item} hourlyRate={settings.hourlyRate} now={now} onChange={refresh} />

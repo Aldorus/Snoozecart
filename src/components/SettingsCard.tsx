@@ -53,7 +53,7 @@ export function SettingsCard({ settings, onSave }: Props) {
   return (
     <Card title="Settings">
       <View style={styles.line}>
-        <Text style={styles.label}>Pause Piggy</Text>
+        <Text style={styles.label}>Pause Snoozecart</Text>
         <Switch
           value={settings.paused}
           onValueChange={(paused) => onSave({ ...settings, paused })}

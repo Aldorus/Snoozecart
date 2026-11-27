@@ -1,8 +1,9 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, ToastAndroid, View } from 'react-native';
 
-import Piggy from './modules/piggy-native';
+import appJson from './app.json';
+import { DevCard } from './src/components/DevCard';
 import { ItemCard } from './src/components/ItemCard';
 import { SettingsCard } from './src/components/SettingsCard';
 import { SetupCard } from './src/components/SetupCard';
@@ -13,6 +14,8 @@ import { colors, space } from './src/theme';
 import './src/rules';
 import { usePiggy } from './src/usePiggy';
 
+const DEV_MODE_TAPS = 7;
+
 export default function App() {
   const { items, settings, permissions, now, refresh, saveSettings } = usePiggy();
 
@@ -22,6 +25,20 @@ export default function App() {
   const saved = savedAmount(items);
   // Shown until Snoozecart is turned on, and again from "How it works".
   const [onboarding, setOnboarding] = useState(!permissions.accessibility);
+  // Dev mode: tap the version 7 times. Kept in memory only, so it is off again after a restart.
+  const [devMode, setDevMode] = useState(false);
+  const [versionTaps, setVersionTaps] = useState(0);
+
+  const tapVersion = () => {
+    const taps = versionTaps + 1;
+    if (taps < DEV_MODE_TAPS) {
+      setVersionTaps(taps);
+      return;
+    }
+    setVersionTaps(0);
+    setDevMode(!devMode);
+    ToastAndroid.show(devMode ? 'Dev mode off' : 'Dev mode on', ToastAndroid.SHORT);
+  };
 
   if (onboarding) {
     return (
@@ -83,26 +100,13 @@ export default function App() {
 
         <SettingsCard settings={settings} onSave={saveSettings} />
 
-        <Card title="Try it">
-          <Muted>Handy while tinkering: see the overlay or a reminder without going shopping.</Muted>
-          <Row>
-            <Button
-              kind="secondary"
-              label="Show the overlay"
-              onPress={() => {
-                if (!Piggy.showTestOverlay()) Alert.alert('Snoozecart is off', 'Turn on the accessibility service first.');
-              }}
-            />
-            <Button
-              kind="secondary"
-              label="Reminder in 10 s"
-              onPress={() => {
-                Piggy.addTestItem(10);
-                refresh();
-              }}
-            />
-          </Row>
-        </Card>
+        {devMode ? (
+          <DevCard settings={settings} permissions={permissions} onSave={saveSettings} onChange={refresh} />
+        ) : null}
+
+        <Pressable onPress={tapVersion} accessibilityRole="button" accessibilityLabel="Version">
+          <Text style={styles.version}>Snoozecart {appJson.expo.version}</Text>
+        </Pressable>
       </ScrollView>
     </View>
   );
@@ -112,4 +116,5 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: space(4), paddingTop: space(14), paddingBottom: space(12), gap: space(4) },
   title: { fontSize: 32, fontWeight: '800', color: colors.ink },
+  version: { textAlign: 'center', color: colors.muted, fontSize: 13, paddingVertical: space(2) },
 });

@@ -12,15 +12,7 @@ type Props = {
 };
 
 export function SettingsCard({ settings, onSave }: Props) {
-  const [newLabel, setNewLabel] = useState('');
   const [newSite, setNewSite] = useState('');
-
-  const addLabel = () => {
-    const label = newLabel.trim();
-    if (!label) return;
-    onSave({ ...settings, extraCheckoutLabels: [...settings.extraCheckoutLabels, label] });
-    setNewLabel('');
-  };
 
   const addSite = () => {
     const site = newSite.trim();
@@ -43,31 +35,6 @@ export function SettingsCard({ settings, onSave }: Props) {
       <Text style={styles.label}>Your net pay</Text>
       <Muted>What you take home after tax. Shows prices as hours of work. Leave empty to hide.</Muted>
       <PayInput hourlyRate={settings.hourlyRate} onChange={(hourlyRate) => onSave({ ...settings, hourlyRate })} />
-
-      <Text style={styles.label}>Extra checkout words</Text>
-      <Muted>Button labels to catch on top of rules/checkout-rules.json.</Muted>
-      <Row>
-        {settings.extraCheckoutLabels.map((label) => (
-          <Chip
-            key={label}
-            label={label}
-            onRemove={() =>
-              onSave({ ...settings, extraCheckoutLabels: settings.extraCheckoutLabels.filter((l) => l !== label) })
-            }
-          />
-        ))}
-      </Row>
-      <Row>
-        <TextInput
-          style={[styles.input, styles.grow]}
-          value={newLabel}
-          onChangeText={setNewLabel}
-          onSubmitEditing={addLabel}
-          placeholder="e.g. Acheter maintenant"
-          placeholderTextColor={colors.muted}
-        />
-        <Button kind="secondary" label="Add" onPress={addLabel} />
-      </Row>
 
       <Text style={styles.label}>Ignored sites</Text>
       <Muted>
@@ -97,20 +64,6 @@ export function SettingsCard({ settings, onSave }: Props) {
         <Button kind="secondary" label="Add" onPress={addSite} />
       </Row>
 
-      <Text style={styles.label}>Ignored apps</Text>
-      {settings.ignoredPackages.length === 0 ? (
-        <Muted>None yet. Tap “Never in this app” on the overlay to add one, for example in a ticketing app.</Muted>
-      ) : (
-        <Row>
-          {settings.ignoredPackages.map((pkg) => (
-            <Chip
-              key={pkg}
-              label={pkg}
-              onRemove={() => onSave({ ...settings, ignoredPackages: settings.ignoredPackages.filter((p) => p !== pkg) })}
-            />
-          ))}
-        </Row>
-      )}
     </Card>
   );
 }

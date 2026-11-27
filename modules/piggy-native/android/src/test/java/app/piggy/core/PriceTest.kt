@@ -30,6 +30,14 @@ class PriceTest {
   }
 
   @Test
+  fun `amazon ca totals in dollars, english and french`() {
+    assertEquals("$ 41.37", Price.extractTotal(nodes("Order total: CDN$ 41.37")))
+    assertEquals("23,99 $", Price.extractTotal(nodes("Total de la commande :", "23,99 $")))
+    assertEquals(1299.99, Price.parseAmount("1 299,99 $")!!, 0.001)
+    assertEquals(41.37, Price.parseAmount("CDN$ 41.37")!!, 0.001)
+  }
+
+  @Test
   fun `price split over several nodes`() {
     assertEquals("23,99€", Price.extractTotal(nodes("Total", "23", ",", "99", "€")))
   }

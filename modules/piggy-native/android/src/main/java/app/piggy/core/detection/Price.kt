@@ -18,7 +18,7 @@ private val COUNT_IN_PARENS = Regex("\\(\\s*\\d+[^)]*\\)")
 
 object Price {
   /** First amount in a string, as displayed: "Pay €49.99" -> "€49.99". */
-  fun findMoney(text: String): String? = MONEY.find(text.replace(' ', ' ').replace(' ', ' '))?.value?.trim()
+  fun findMoney(text: String): String? = MONEY.find(text.replace('\u00A0', ' ').replace('\u202F', ' '))?.value?.trim()
 
   /** The price to show: the labeled total, else the largest amount on screen (usually bigger than shipping or a discount). */
   fun extractTotal(nodes: List<ScreenNode>): String? = labeledTotal(nodes) ?: largestAmount(nodes)

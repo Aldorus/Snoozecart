@@ -11,7 +11,9 @@ Built with Expo. The part React Native cannot do on its own (reading other apps'
 ## How it fits together
 
 ```
-App.tsx, src/                       React Native UI: setup, piggy bank list, settings, test buttons
+App.tsx, src/                       React Native UI: onboarding, snoozed list, settings, dev mode
+components/ui/                      React Native Reusables components (shadcn/ui for RN), yours to edit
+global.css, tailwind.config.js      The palette (CSS variables, light and dark) and Tailwind setup for NativeWind
 modules/piggy-native/               Local Expo module (autolinked, no config plugin needed)
   src/PiggyNativeModule.ts          Typed JS API of the native side
   android/src/main/java/app/piggy/core/
@@ -71,6 +73,8 @@ You do not need Java or the Android SDK on your Mac: the native build runs in th
 For a standalone APK that works without the dev server, use `npm run build:apk`.
 
 ## Tinkering
+
+- **Styling**: NativeWind (Tailwind classes in `className`) with React Native Reusables components in `components/ui`. Add more with `npx @react-native-reusables/cli@latest add <name>`. Colors live in `global.css`; the native overlay mirrors them in `PiggyOverlay.kt`.
 
 - **Change which words trigger it**: edit `rules/checkout-rules.json` and save. The app pushes it to the service on reload, no rebuild needed. A copy is also baked into the APK as a fallback for when the app has never been opened. Words added in the app's settings work too.
 - **Change the delays**: `DELAY_HOURS` in `PiggyAccessibilityService.kt`.

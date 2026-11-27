@@ -1,0 +1,57 @@
+/*
+ * Snoozecart's colors, as HSL triplets. Tailwind classes like bg-primary or text-muted-foreground
+ * read these variables (see tailwind.config.js), and src/theme.ts mirrors them for places that need
+ * a plain color string. The native overlay uses the same blues (PiggyOverlay.kt).
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 214 95% 93%;
+    --secondary-foreground: 224 64% 33%;
+    --muted: 214 32% 91%;
+    --muted-foreground: 215 19% 35%;
+    --accent: 214 95% 93%;
+    --accent-foreground: 224 64% 33%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --success: 160 84% 30%;
+    --border: 214 32% 88%;
+    --input: 214 32% 85%;
+    --ring: 221 83% 53%;
+    --radius: 0.75rem;
+  }
+
+  .dark:root {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 96%;
+    --card: 222 40% 11%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 40% 11%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 213 94% 68%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 20%;
+    --secondary-foreground: 213 94% 85%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 70%;
+    --accent: 217 33% 20%;
+    --accent-foreground: 213 94% 85%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 210 40% 98%;
+    --success: 158 64% 52%;
+    --border: 217 33% 20%;
+    --input: 217 33% 24%;
+    --ring: 213 94% 68%;
+  }
+}

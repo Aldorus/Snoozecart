@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { StyleSheet, TextInput } from 'react-native';
+import { View } from 'react-native';
 
-import { colors, space } from '../theme';
-import { Button, Muted, Row } from './ui';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Text } from '@/components/ui/text';
+import { cn } from '@/lib/utils';
 
 /** 40 h a week, 52 weeks: turns a yearly salary into an hourly rate. */
 export const HOURS_PER_YEAR = 2080;
@@ -27,27 +29,34 @@ export function PayInput({ hourlyRate, onChange }: Props) {
   };
 
   return (
-    <>
-      <Row>
-        <Button kind={period === 'hour' ? 'primary' : 'secondary'} label="Net per hour" onPress={() => switchPeriod('hour')} />
-        <Button kind={period === 'year' ? 'primary' : 'secondary'} label="Net per year" onPress={() => switchPeriod('year')} />
-      </Row>
-      <TextInput
-        style={styles.input}
+    <View className="gap-3">
+      {/* Segmented control: two buttons in a muted track. */}
+      <View className="flex-row rounded-lg bg-muted p-1">
+        {(['hour', 'year'] as const).map((p) => (
+          <Button
+            key={p}
+            variant={period === p ? 'outline' : 'ghost'}
+            size="sm"
+            className={cn('flex-1', period === p && 'border-transparent bg-card')}
+            onPress={() => switchPeriod(p)}>
+            <Text>{p === 'hour' ? 'Net per hour' : 'Net per year'}</Text>
+          </Button>
+        ))}
+      </View>
+      <Input
         value={text}
         onChangeText={setText}
         onEndEditing={() => save()}
         onSubmitEditing={() => save()}
         keyboardType="decimal-pad"
         placeholder={period === 'year' ? 'Net per year, e.g. 70000' : 'Net per hour, e.g. 33'}
-        placeholderTextColor={colors.muted}
       />
       {hourlyRate ? (
-        <Muted>
+        <Text variant="muted">
           Counting {hourlyRate.toFixed(2)} net per hour{period === 'year' ? ` (${HOURS_PER_YEAR} h a year)` : ''}.
-        </Muted>
+        </Text>
       ) : null}
-    </>
+    </View>
   );
 }
 
@@ -56,15 +65,3 @@ function toHourly(text: string, unit: Period): number | null {
   if (!Number.isFinite(value) || value <= 0) return null;
   return unit === 'year' ? Math.round((value / HOURS_PER_YEAR) * 100) / 100 : value;
 }
-
-const styles = StyleSheet.create({
-  input: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 12,
-    paddingHorizontal: space(3),
-    paddingVertical: space(2.5),
-    fontSize: 15,
-    color: colors.ink,
-  },
-});

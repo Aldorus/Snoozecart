@@ -1,11 +1,13 @@
-import { useState } from 'react';
-import { Alert, StyleSheet, Text, TextInput } from 'react-native';
+import { Alert, View } from 'react-native';
 
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { Text } from '@/components/ui/text';
 import Piggy, { type PiggySettings } from '../../modules/piggy-native';
 import rules from '../../rules/checkout-rules.json';
-import { colors, space } from '../theme';
 import type { Permissions } from '../usePiggy';
-import { Button, Card, Chip, Muted, Row } from './ui';
+import { ListEditor } from './ListEditor';
 
 type Props = {
   settings: PiggySettings;
@@ -16,95 +18,62 @@ type Props = {
 
 /** Tools for tinkering, hidden behind dev mode (tap the version at the bottom 7 times). */
 export function DevCard({ settings, permissions, onSave, onChange }: Props) {
-  const [newLabel, setNewLabel] = useState('');
-
-  const addLabel = () => {
-    const label = newLabel.trim();
-    if (!label) return;
-    onSave({ ...settings, extraCheckoutLabels: [...settings.extraCheckoutLabels, label] });
-    setNewLabel('');
-  };
-
   return (
-    <Card title="Dev mode">
-      <Muted>
-        Accessibility {permissions.accessibility ? 'on' : 'off'} · notifications {permissions.notifications ? 'on' : 'off'} ·{' '}
-        {rules.checkoutLabels.length} checkout words, {rules.ignoredSites.length} ignored sites in rules/checkout-rules.json
-      </Muted>
+    <Card className="border-dashed">
+      <CardHeader>
+        <CardTitle>Dev mode</CardTitle>
+        <CardDescription>
+          Accessibility {permissions.accessibility ? 'on' : 'off'} · notifications{' '}
+          {permissions.notifications ? 'on' : 'off'} · {rules.checkoutLabels.length} checkout words,{' '}
+          {rules.ignoredSites.length} ignored sites in rules/checkout-rules.json
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="gap-5">
+        <View className="gap-3">
+          <Text className="font-medium">Try it</Text>
+          <Text variant="muted">See the overlay with fake data, or snooze a fake item whose reminder fires in 10 seconds.</Text>
+          <View className="flex-row flex-wrap gap-2">
+            <Button
+              variant="outline"
+              onPress={() => {
+                if (!Piggy.showTestOverlay()) Alert.alert('Snoozecart is off', 'Turn on the accessibility service first.');
+              }}>
+              <Text>Show the overlay</Text>
+            </Button>
+            <Button
+              variant="outline"
+              onPress={() => {
+                Piggy.addTestItem(10);
+                onChange();
+              }}>
+              <Text>Reminder in 10 s</Text>
+            </Button>
+          </View>
+        </View>
 
-      <Text style={styles.label}>Try it</Text>
-      <Muted>See the overlay with fake data, or snooze a fake item whose reminder fires in 10 seconds.</Muted>
-      <Row>
-        <Button
-          kind="secondary"
-          label="Show the overlay"
-          onPress={() => {
-            if (!Piggy.showTestOverlay()) Alert.alert('Snoozecart is off', 'Turn on the accessibility service first.');
-          }}
-        />
-        <Button
-          kind="secondary"
-          label="Reminder in 10 s"
-          onPress={() => {
-            Piggy.addTestItem(10);
-            onChange();
-          }}
-        />
-      </Row>
+        <Separator />
 
-      <Text style={styles.label}>Extra checkout words</Text>
-      <Muted>Button labels to catch on top of rules/checkout-rules.json.</Muted>
-      <Row>
-        {settings.extraCheckoutLabels.map((label) => (
-          <Chip
-            key={label}
-            label={label}
-            onRemove={() =>
-              onSave({ ...settings, extraCheckoutLabels: settings.extraCheckoutLabels.filter((l) => l !== label) })
-            }
+        <View className="gap-3">
+          <Text className="font-medium">Extra checkout words</Text>
+          <Text variant="muted">Button labels to catch on top of rules/checkout-rules.json.</Text>
+          <ListEditor
+            values={settings.extraCheckoutLabels}
+            onChange={(extraCheckoutLabels) => onSave({ ...settings, extraCheckoutLabels })}
+            placeholder="e.g. Acheter maintenant"
           />
-        ))}
-      </Row>
-      <Row>
-        <TextInput
-          style={[styles.input, styles.grow]}
-          value={newLabel}
-          onChangeText={setNewLabel}
-          onSubmitEditing={addLabel}
-          placeholder="e.g. Acheter maintenant"
-          placeholderTextColor={colors.muted}
-        />
-        <Button kind="secondary" label="Add" onPress={addLabel} />
-      </Row>
+        </View>
 
-      <Text style={styles.label}>Ignored apps</Text>
-      {settings.ignoredPackages.length === 0 ? (
-        <Muted>None yet. Tap “Never in this app” on the overlay to add one, for example in a ticketing app.</Muted>
-      ) : (
-        <Row>
-          {settings.ignoredPackages.map((pkg) => (
-            <Chip
-              key={pkg}
-              label={pkg}
-              onRemove={() => onSave({ ...settings, ignoredPackages: settings.ignoredPackages.filter((p) => p !== pkg) })}
-            />
-          ))}
-        </Row>
-      )}
+        <Separator />
+
+        <View className="gap-3">
+          <Text className="font-medium">Ignored apps</Text>
+          <ListEditor
+            values={settings.ignoredPackages}
+            onChange={(ignoredPackages) => onSave({ ...settings, ignoredPackages })}
+            empty="None yet. Tap “Never in this app” on the overlay to add one."
+          />
+        </View>
+      </CardContent>
     </Card>
   );
 }
-
-const styles = StyleSheet.create({
-  label: { fontSize: 15, fontWeight: '600', color: colors.ink, marginTop: space(1) },
-  input: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 12,
-    paddingHorizontal: space(3),
-    paddingVertical: space(2.5),
-    fontSize: 15,
-    color: colors.ink,
-  },
-  grow: { flex: 1, minWidth: 160 },
-});

@@ -45,6 +45,7 @@ object Reminders {
     val body = listOfNotNull(item.label, item.price).joinToString(" · ")
     val builder = NotificationCompat.Builder(context, CHANNEL_ID)
       .setSmallIcon(R.drawable.piggy_notification)
+      .setColor(0xFF2563EB.toInt()) // primary blue, same as the app
       .setContentTitle(title)
       .setContentText(body)
       .setStyle(NotificationCompat.BigTextStyle().bigText("$body\n${context.getString(R.string.piggy_reminder_body)}"))

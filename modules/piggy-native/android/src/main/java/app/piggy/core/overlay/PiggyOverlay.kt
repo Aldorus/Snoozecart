@@ -1,6 +1,7 @@
 package app.piggy.core.overlay
 
 import android.accessibilityservice.AccessibilityService
+import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.Typeface
@@ -55,7 +56,7 @@ class PiggyOverlay(private val service: AccessibilityService) {
       isClickable = true // keep taps on the card from reaching the dim background
     }
 
-    card.addView(text("💤", 40f))
+    card.addView(text("🌙", 40f))
     card.addView(text(service.getString(R.string.piggy_overlay_title), 22f, bold = true).spaced(top = 8))
     card.addView(text(listOfNotNull(offer.label, offer.price).joinToString(" · "), 16f, MUTED).spaced(top = 4))
     offer.hoursOfWork?.let { hours ->
@@ -116,7 +117,7 @@ class PiggyOverlay(private val service: AccessibilityService) {
     isAllCaps = false
     textSize = 16f
     typeface = Typeface.DEFAULT_BOLD
-    setTextColor(Color.WHITE)
+    setTextColor(ON_ACCENT)
     background = rounded(ACCENT, dp(16).toFloat())
     setOnClickListener { onClick() }
   }
@@ -144,11 +145,16 @@ class PiggyOverlay(private val service: AccessibilityService) {
   private fun formatHours(hours: Double): String =
     if (hours < 10) "%.1f".format(hours) else hours.roundToInt().toString()
 
+  // Same blues as global.css in the app, light or dark following the system.
+  private val isDark get() =
+    (service.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+  private val INK get() = if (isDark) Color.parseColor("#F1F5F9") else Color.parseColor("#0F172A")
+  private val MUTED get() = if (isDark) Color.parseColor("#A3B1C6") else Color.parseColor("#475569")
+  private val ACCENT get() = if (isDark) Color.parseColor("#60A5FA") else Color.parseColor("#2563EB")
+  private val ON_ACCENT get() = if (isDark) Color.parseColor("#0F172A") else Color.WHITE
+  private val CARD get() = if (isDark) Color.parseColor("#111827") else Color.parseColor("#F8FAFC")
+
   private companion object {
-    val INK = Color.parseColor("#1F1A1C")
-    val MUTED = Color.parseColor("#6B6266")
-    val ACCENT = Color.parseColor("#E0568A")
-    val CARD = Color.parseColor("#FFF7FA")
     val DIM = Color.parseColor("#99000000")
   }
 }

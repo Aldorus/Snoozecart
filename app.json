@@ -7,7 +7,7 @@
     "icon": "./assets/icon.png",
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#FCE4EE",
+        "backgroundColor": "#DBEAFE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -25,6 +25,7 @@
         "projectId": "226e700f-712b-4c16-83e0-2499a2066674"
       }
     },
-    "owner": "aldorus"
+    "owner": "aldorus",
+    "userInterfaceStyle": "automatic"
   }
 }

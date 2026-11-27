@@ -24,14 +24,16 @@ class CheckoutDetector(private val rules: Rules) {
       nodes.firstOrNull { it.viewId != null && it.viewId in browser.urlBarIds }?.text?.trim()
     }
     val button = nodes.firstOrNull { it.clickable && isCheckoutLabel(normalize(it.text)) }
-    val price = Price.extractTotal(nodes) ?: button?.let { Price.findMoney(it.text) }
+    val total = Price.labeledTotal(nodes)
 
     val reason = when {
       url != null && rules.checkoutUrlPatterns.any { it.containsMatchIn(url) } -> "url"
       button != null -> "button"
-      price != null && nodes.any { !it.clickable && normalize(it.text) in rules.cartTitles } -> "cart"
+      // A cart heading alone is too common; require an actual total next to it.
+      total != null && nodes.any { !it.clickable && normalize(it.text) in rules.cartTitles } -> "cart"
       else -> return null
     }
+    val price = total ?: button?.let { Price.findMoney(it.text) } ?: Price.extractTotal(nodes)
     return Checkout(reason, url?.let(::withScheme), price)
   }
 

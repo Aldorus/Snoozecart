@@ -25,7 +25,7 @@ Run lint and typecheck before declaring any task done.
 
 ## Navigation & Routing
 
-Piggy is a single screen (`App.tsx`) and does not use a router. If screens are added later, use Expo Router.
+SnoozeCart uses Expo Router: screens live in `app/` (home, settings, onboarding), shared state in `src/AppContext.tsx`.
 
 ## Building with EAS
 

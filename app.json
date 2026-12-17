@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Snoozecart",
-    "slug": "piggy",
+    "slug": "snooze-cart",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -13,7 +13,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "app.piggy",
+      "package": "app.snoozecart",
       "allowBackup": false
     },
     "scheme": "snoozecart",
@@ -22,10 +22,13 @@
     ],
     "extra": {
       "eas": {
-        "projectId": "226e700f-712b-4c16-83e0-2499a2066674"
+        "projectId": "99707327-6f9e-4b9b-a116-aa45cdbfc326"
       }
     },
     "owner": "aldorus",
-    "userInterfaceStyle": "automatic"
+    "userInterfaceStyle": "automatic",
+    "plugins": [
+      "expo-router"
+    ]
   }
 }

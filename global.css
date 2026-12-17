@@ -1,7 +1,7 @@
 /*
  * Snoozecart's colors, as HSL triplets. Tailwind classes like bg-primary or text-muted-foreground
  * read these variables (see tailwind.config.js), and src/theme.ts mirrors them for places that need
- * a plain color string. The native overlay uses the same blues (PiggyOverlay.kt).
+ * a plain color string. The native overlay uses the same blues (SnoozeCartOverlay.kt).
  */
 @tailwind base;
 @tailwind components;

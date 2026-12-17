@@ -4,8 +4,8 @@ import { PermissionsAndroid } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Text } from '@/components/ui/text';
-import Piggy from '../../modules/piggy-native';
-import type { Permissions } from '../usePiggy';
+import SnoozeCart from '../../modules/snoozecart-native';
+import type { Permissions } from '../useSnoozeCart';
 
 type Props = {
   permissions: Permissions;
@@ -53,14 +53,14 @@ export function SetupCard({ permissions, onChange }: Props) {
           </CardDescription>
         </CardHeader>
         <CardContent className="gap-3">
-          <Button onPress={() => Piggy.openAccessibilitySettings()}>
+          <Button onPress={() => SnoozeCart.openAccessibilitySettings()}>
             <Text>Open accessibility settings</Text>
           </Button>
           <Text variant="muted">
             Switch greyed out? Android blocks this for apps installed outside the Play Store. Open Snoozecart’s app info,
             tap ⋮ in the corner, choose “Allow restricted settings”, then try again.
           </Text>
-          <Button variant="outline" onPress={() => Piggy.openAppDetails()}>
+          <Button variant="outline" onPress={() => SnoozeCart.openAppDetails()}>
             <Text>Open app info</Text>
           </Button>
         </CardContent>
@@ -81,7 +81,7 @@ export function SetupCard({ permissions, onChange }: Props) {
             onPress={async () => {
               const result = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
               // Once refused twice, Android stops asking: send the user to the app settings instead.
-              if (result === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) Piggy.openAppDetails();
+              if (result === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) SnoozeCart.openAppDetails();
               onChange();
             }}>
             <Text>Allow notifications</Text>

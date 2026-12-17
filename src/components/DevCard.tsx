@@ -4,15 +4,15 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
-import Piggy, { type PiggySettings } from '../../modules/piggy-native';
+import SnoozeCart, { type SnoozeCartSettings } from '../../modules/snoozecart-native';
 import rules from '../../rules/checkout-rules.json';
-import type { Permissions } from '../usePiggy';
+import type { Permissions } from '../useSnoozeCart';
 import { ListEditor } from './ListEditor';
 
 type Props = {
-  settings: PiggySettings;
+  settings: SnoozeCartSettings;
   permissions: Permissions;
-  onSave: (settings: PiggySettings) => void;
+  onSave: (settings: SnoozeCartSettings) => void;
   onChange: () => void;
 };
 
@@ -36,14 +36,14 @@ export function DevCard({ settings, permissions, onSave, onChange }: Props) {
             <Button
               variant="outline"
               onPress={() => {
-                if (!Piggy.showTestOverlay()) Alert.alert('Snoozecart is off', 'Turn on the accessibility service first.');
+                if (!SnoozeCart.showTestOverlay()) Alert.alert('Snoozecart is off', 'Turn on the accessibility service first.');
               }}>
               <Text>Show the overlay</Text>
             </Button>
             <Button
               variant="outline"
               onPress={() => {
-                Piggy.addTestItem(10);
+                SnoozeCart.addTestItem(10);
                 onChange();
               }}>
               <Text>Reminder in 10 s</Text>

@@ -1,4 +1,4 @@
-import { CloudOff, EyeOff, type LucideIcon, ShieldCheck, WifiOff } from 'lucide-react-native';
+import { EyeOff, type LucideIcon, ShieldCheck, WifiOff } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
@@ -7,27 +7,34 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
-import type { PiggySettings } from '../modules/piggy-native';
+import type { SnoozeCartSettings } from '../modules/snoozecart-native';
 import { Logo } from './components/Logo';
 import { PayInput } from './components/PayInput';
 import { SetupCard } from './components/SetupCard';
-import type { Permissions } from './usePiggy';
+import type { Permissions } from './useSnoozeCart';
 
 type Props = {
-  settings: PiggySettings;
+  settings: SnoozeCartSettings;
   permissions: Permissions;
-  onSaveSettings: (settings: PiggySettings) => void;
+  onSaveSettings: (settings: SnoozeCartSettings) => void;
   onPermissionsChange: () => void;
   onDone: () => void;
+  /** Reopened from the "?" button: just the explanations, without the pay step. */
+  recap?: boolean;
 };
 
 type Step = 'how' | 'privacy' | 'pay' | 'enable';
 
 /** First run: what Snoozecart does, the privacy promise, your pay, then turning it on. */
-export function Onboarding({ settings, permissions, onSaveSettings, onPermissionsChange, onDone }: Props) {
+export function Onboarding({ settings, permissions, onSaveSettings, onPermissionsChange, onDone, recap = false }: Props) {
   const ready = permissions.accessibility && permissions.notifications;
   // Once Snoozecart is on, there is nothing to turn on: the flow ends on the pay step.
-  const steps: Step[] = ready ? ['how', 'privacy', 'pay'] : ['how', 'privacy', 'pay', 'enable'];
+  const steps: Step[] = [
+    'how',
+    'privacy',
+    ...(recap ? [] : (['pay'] as const)),
+    ...(ready ? [] : (['enable'] as const)),
+  ];
   const [step, setStep] = useState<Step>('how');
   const index = Math.max(steps.indexOf(step), 0);
   const isLast = index === steps.length - 1;
@@ -55,12 +62,10 @@ export function Onboarding({ settings, permissions, onSaveSettings, onPermission
             <CardDescription>Snoozecart puts a pause between you and the “Pay” button.</CardDescription>
           </CardHeader>
           <CardContent className="gap-4">
-            <HowStep n={1} text="You reach a checkout: “Place order”, “Pay now”, “Passer la commande”…" />
-            <HowStep n={2} text="Snoozecart covers it with a card showing the price, and what it costs in hours of work." />
-            <HowStep n={3} text="You snooze it for 4, 24 or 48 hours. Or tap “Not now” and carry on." />
-            <HowStep n={4} text="When the time is up, a notification asks if you still want it." />
-            <HowStep n={5} text="One tap takes you back to the checkout. Or you let it go, and it counts as money saved." />
-            <Text variant="muted">Ticketing sites and anything that sells out are skipped, so you never miss concert tickets.</Text>
+            <HowStep n={1} text="At a checkout, a card shows the price and what it costs in hours of work." />
+            <HowStep n={2} text="Snooze it for 4, 24 or 48 hours, or tap “Not now” and carry on." />
+            <HowStep n={3} text="When time is up, a notification asks if you still want it. One tap returns to the checkout, or you let it go and it counts as money saved." />
+            <Text variant="muted">Ticketing sites and anything that sells out are skipped.</Text>
           </CardContent>
         </Card>
       ) : null}
@@ -69,27 +74,18 @@ export function Onboarding({ settings, permissions, onSaveSettings, onPermission
         <Card>
           <CardHeader>
             <CardTitle className="text-xl">Everything stays on your phone</CardTitle>
-            <CardDescription>Not a promise in a privacy policy: the app is built so it cannot leak.</CardDescription>
+            <CardDescription>The app is built so it cannot leak.</CardDescription>
           </CardHeader>
           <CardContent className="gap-5">
-            <PrivacyPoint icon={ShieldCheck} title="No account, no server, no tracking">
-              Snoozecart has no login and no analytics. There is nothing on the other end to send data to.
+            <PrivacyPoint icon={ShieldCheck} title="No account, no tracking">
+              No login, no analytics, no server to send data to.
             </PrivacyPoint>
             <PrivacyPoint icon={EyeOff} title="Screens are read, then forgotten">
-              To spot checkout buttons, Snoozecart reads the text on screen in memory and drops it right away. It only
-              keeps what you choose to snooze: the shop, the price and the page address.
+              Screen text is read in memory to spot checkout buttons. Only what you snooze is kept: shop, price and page.
             </PrivacyPoint>
             <PrivacyPoint icon={WifiOff} title="It cannot go online">
-              The installed app is built without Android’s internet permission, so Android itself blocks it from
-              connecting to anything. Your pay is only used to count hours.
+              The app has no internet permission, so Android itself blocks it. No cloud backup either.
             </PrivacyPoint>
-            <PrivacyPoint icon={CloudOff} title="No cloud backup">
-              Its data is excluded from Android backups. Uninstall the app and it is gone.
-            </PrivacyPoint>
-            <Text variant="muted">
-              While you are tinkering with the development build, the app also talks to the dev server on your computer to
-              load its code.
-            </Text>
           </CardContent>
         </Card>
       ) : null}

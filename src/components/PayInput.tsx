@@ -23,9 +23,17 @@ export function PayInput({ hourlyRate, onChange }: Props) {
 
   const save = (value = text, unit = period) => onChange(toHourly(value, unit));
 
+  // Switching the unit converts what is typed, so the hourly rate itself does not change.
   const switchPeriod = (next: Period) => {
+    if (next === period) return;
+    const hourly = toHourly(text, period);
     setPeriod(next);
-    save(text, next);
+    if (hourly !== null) setText(String(next === 'year' ? Math.round(hourly * HOURS_PER_YEAR) : hourly));
+  };
+
+  const edit = (value: string) => {
+    setText(value);
+    save(value);
   };
 
   return (
@@ -45,9 +53,7 @@ export function PayInput({ hourlyRate, onChange }: Props) {
       </View>
       <Input
         value={text}
-        onChangeText={setText}
-        onEndEditing={() => save()}
-        onSubmitEditing={() => save()}
+        onChangeText={edit}
         keyboardType="decimal-pad"
         placeholder={period === 'year' ? 'Net per year, e.g. 70000' : 'Net per hour, e.g. 33'}
       />

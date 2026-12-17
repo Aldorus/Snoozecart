@@ -1,4 +1,4 @@
-import Piggy from '../modules/piggy-native';
+import SnoozeCart from '../modules/snoozecart-native';
 import rules from '../rules/checkout-rules.json';
 
 /**
@@ -9,9 +9,9 @@ import rules from '../rules/checkout-rules.json';
  */
 export function pushRules() {
   // APKs built before setRules existed do not have it: they keep using their bundled copy.
-  if (typeof Piggy.setRules !== 'function') return;
+  if (typeof SnoozeCart.setRules !== 'function') return;
   try {
-    Piggy.setRules(JSON.stringify(rules));
+    SnoozeCart.setRules(JSON.stringify(rules));
   } catch (error) {
     console.warn('rules/checkout-rules.json was rejected by the native side', error);
   }

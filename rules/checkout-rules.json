@@ -1,5 +1,5 @@
 {
-  "_comment": "Words Piggy looks for on screen. Matching ignores case, accents and extra spaces. Edit freely and save: the app sends this file to the accessibility service when it reloads, no rebuild needed (src/rules.ts). Words added in the app's settings are merged on top.",
+  "_comment": "Words SnoozeCart looks for on screen. Matching ignores case, accents and extra spaces. Edit freely and save: the app sends this file to the accessibility service when it reloads, no rebuild needed (src/rules.ts). Words added in the app's settings are merged on top.",
   "checkoutLabels": [
     "checkout",
     "check out",
@@ -41,29 +41,12 @@
     "continue to shipping",
     "continue to shipping method",
     "buy with shop pay",
-    "paiement",
     "continuer vers l'expedition",
     "continuer vers le mode de livraison",
     "acheter avec shop pay"
   ],
-  "cartTitles": [
-    "cart",
-    "your cart",
-    "my cart",
-    "shopping cart",
-    "basket",
-    "your basket",
-    "shopping bag",
-    "bag",
-    "panier",
-    "mon panier",
-    "votre panier"
-  ],
   "checkoutUrlPatterns": [
     "/checkouts?(/|$|\\?|-)",
-    "/cart(/|$|\\?)",
-    "/basket(/|$|\\?)",
-    "/panier(/|$|\\?)",
     "/payment(/|$|\\?)",
     "/paiement(/|$|\\?)",
     "/gp/buy/",
@@ -83,7 +66,7 @@
     "com.google.android.permissioncontroller",
     "com.android.vending"
   ],
-  "_ignoredSitesComment": "Sites where Piggy never steps in: things that sell out (concert and event tickets), where waiting means losing the item. A site matches with all its subdomains.",
+  "_ignoredSitesComment": "Sites where SnoozeCart never steps in: things that sell out (concert and event tickets), where waiting means losing the item. A site matches with all its subdomains.",
   "ignoredSites": [
     "ticketmaster.com",
     "ticketmaster.fr",

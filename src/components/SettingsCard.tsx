@@ -1,24 +1,21 @@
 import { View } from 'react-native';
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
-import type { PiggySettings } from '../../modules/piggy-native';
+import type { SnoozeCartSettings } from '../../modules/snoozecart-native';
 import { ListEditor } from './ListEditor';
 import { PayInput } from './PayInput';
 
 type Props = {
-  settings: PiggySettings;
-  onSave: (settings: PiggySettings) => void;
+  settings: SnoozeCartSettings;
+  onSave: (settings: SnoozeCartSettings) => void;
 };
 
 export function SettingsCard({ settings, onSave }: Props) {
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Settings</CardTitle>
-      </CardHeader>
       <CardContent className="gap-5">
         <View className="flex-row items-center justify-between gap-4">
           <View className="flex-1 gap-1">

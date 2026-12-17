@@ -1,0 +1,18 @@
+<resources>
+  <string name="snoozecart_service_description">Snoozecart lit l\'écran de l\'app que vous utilisez pour repérer les boutons de commande et de paiement, et vous propose de mettre l\'achat en pause pendant quelques heures. Le contenu de l\'écran reste sur votre téléphone et n\'est jamais envoyé.</string>
+
+  <string name="snoozecart_overlay_title">On met ce panier en pause ?</string>
+  <string name="snoozecart_overlay_body">Attends un peu avant d\'acheter. Snoozecart te le rappellera et te ramènera à cette commande.</string>
+  <string name="snoozecart_overlay_hours_of_work">≈ %1$s h de travail</string>
+  <string name="snoozecart_overlay_already_waiting">Déjà en pause, encore %1$d h.</string>
+  <string name="snoozecart_overlay_delay">%1$d h</string>
+  <string name="snoozecart_overlay_not_now">Pas maintenant</string>
+  <string name="snoozecart_overlay_never_here">Jamais dans cette app</string>
+  <string name="snoozecart_overlay_never_site">Jamais sur ce site</string>
+
+  <string name="snoozecart_channel_name">Rappels des paniers en pause</string>
+  <string name="snoozecart_reminder_title">⏰ Toujours envie ?</string>
+  <string name="snoozecart_reminder_body">La pause est finie. Retourne à la commande, ou laisse tomber.</string>
+  <string name="snoozecart_reminder_go_back">Retourner à la commande</string>
+  <string name="snoozecart_reminder_drop">Je n\'en ai plus besoin</string>
+</resources>

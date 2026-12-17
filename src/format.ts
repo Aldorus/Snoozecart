@@ -1,4 +1,4 @@
-import type { PiggyItem } from '../modules/piggy-native';
+import type { SnoozeCartItem } from '../modules/snoozecart-native';
 
 const MINUTE = 60 * 1000;
 
@@ -21,7 +21,7 @@ export function hoursOfWork(amount: number | null, hourlyRate: number | null): s
 }
 
 /** Sum of what the user decided not to buy. Prices with no number are skipped. */
-export function savedAmount(items: PiggyItem[]): number {
+export function savedAmount(items: SnoozeCartItem[]): number {
   return items
     .filter((item) => item.status === 'dropped' && item.amount != null)
     .reduce((sum, item) => sum + (item.amount ?? 0), 0);

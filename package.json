@@ -45,5 +45,17 @@
     "typecheck": "tsc --noEmit",
     "lint": "expo lint"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "cross-spawn": "^7.1.2",
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.13"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.13"
+    },
+    "react-native-svg": {
+      "css-select": "^7.0.0"
+    }
+  }
 }

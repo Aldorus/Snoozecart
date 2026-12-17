@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs><rect width="1024" height="1024" rx="224" fill="url(#bg)"/><g style="color:#FFFFFF" transform="translate(512 512) scale(0.9) translate(-549 -451)"><defs><mask id="moon"><rect width="1024" height="1024" fill="#fff"/><circle cx="572" cy="466" r="50" fill="#000"/></mask></defs>
+<g fill="none" stroke="currentColor" stroke-width="56" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M232 300 H300 L370 590 H700 L760 380 H330"/>
+  <path d="M736 236 H796 L736 296 H796" stroke-width="26"/>
+  <path d="M826 166 H866 L826 206 H866" stroke-width="20"/>
+</g>
+<g fill="currentColor">
+  <circle cx="400" cy="690" r="42"/>
+  <circle cx="670" cy="690" r="42"/>
+  <circle cx="545" cy="486" r="60" mask="url(#moon)"/>
+</g>
+</g></svg>
